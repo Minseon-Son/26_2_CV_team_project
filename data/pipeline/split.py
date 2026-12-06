@@ -8,7 +8,7 @@
   test_inria Inria vienna + tyrol-w (각각 도시형+시골형) (핵심 질문 3: 다른 데이터셋)
 
 조작 방법은 config.METHODS 장수만큼 분할별 타일 수에 비례해 배정. 타일마다 고정 순위(rank)가 있어서
-장수가 적은 방법(OpenCV, SD)은 순위가 높은 타일만 쓰고, 그 타일은 LaMa 등 다른 방법도 모두 처리 → 같은 타일·같은
+장수가 적은 방법(OpenCV, SD)은 순위가 높은 타일만 쓰고, 그 타일은 LaMa 등 다른 방법도 모두 처리 -> 같은 타일·같은
 마스크로 방법 간 비교 가능.
 마스크 생성과는 독립이라 masks.py와 동시에 돌려도 된다.
 """
@@ -58,7 +58,7 @@ def main():
     for t in tiles:
         by_split[split[t["tile_id"]]].append(t["tile_id"])
     # 나중에 추가한 타일(pool 이름이 _extra로 끝남)은 같은 분할 안에서 기존 타일 뒤에 둔다.
-    # → 장수를 늘려도 기존 타일에 이미 배정된 작업은 그대로 남고, 늘어난 몫만 새 타일로 감
+    # -> 장수를 늘려도 기존 타일에 이미 배정된 작업은 그대로 남고, 늘어난 몫만 새 타일로 감
     extra = {t["tile_id"] for t in tiles if t["pool"].endswith("_extra")}
     for s in by_split:
         by_split[s].sort(key=lambda tid: (tid in extra, rank[tid]))

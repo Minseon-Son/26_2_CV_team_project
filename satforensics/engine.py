@@ -113,7 +113,7 @@ def per_image(model, df, root, thr, **kw):
 
 
 def summarize(d, pix=float("nan")):
-    """이미지별 표 하나의 보고서 지표 (5절)."""
+    """이미지별 표 하나의 report 지표 (5절)."""
     fake, orig = d[d.label == 1], d[d.label == 0]
     row = {"n_manipulated": len(fake), "n_pristine": len(orig), "iou": fake.iou.mean(), "f1": fake.f1.mean(),
            **{f"iou_{m}": d[d.method == m].iou.mean() for m in METHODS},

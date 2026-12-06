@@ -84,7 +84,7 @@ def run_method(root, method, fn, shard="0/1", limit=None, setup=None):
         out = np.where(mask[..., None], out, img).astype(np.uint8)
         Image.fromarray(out).save(P["out"](method, job["sample_id"]))
         w.writerow(dict(sample_id=job["sample_id"], time_s=f"{dt:.3f}", params=json.dumps(params, ensure_ascii=False)))
-        f.flush()  # 한 장마다 기록 → 중간에 멈추거나 끊겨도 만든 장은 다음 실행 때 건너뜀
+        f.flush()  # 한 장마다 기록 -> 중간에 멈추거나 끊겨도 만든 장은 다음 실행 때 건너뜀
         if (i + 1) % 50 == 0 or i + 1 == len(todo):
             el = time.time() - t_start
             print(f"  {i + 1}/{len(todo)}  {el / (i + 1):.2f}s/img  eta {el / (i + 1) * (len(todo) - i - 1) / 60:.1f} min", flush=True)

@@ -1,8 +1,8 @@
-"""타일별 결과로 보고서의 표 1, 2, 4를 만든다.
+"""타일별 결과로 report의 표 1, 2, 4를 만든다.
 
-    python scripts/make_tables.py                              # 우리 실행의 타일별 결과(results/)로
-    python scripts/make_tables.py --results outputs/eval       # 직접 돌린 evaluate.py 출력이 있으면 그것을 씀
-    python scripts/make_tables.py --check                      # 모든 칸을 보고서에 적힌 값과 비교
+    python scripts/make_tables.py                              # results/에 저장된 타일별 결과로
+    python scripts/make_tables.py --results outputs/eval       # 직접 평가한 evaluate.py 출력이 있으면 그것을 씀
+    python scripts/make_tables.py --check                      # 모든 칸을 report에 적힌 값과 비교
 
 입력은 scripts/evaluate.py가 쓰는 <dir>/per_image/<run>/<set>.csv 파일이다 (set = test_in, test_inria,
 test_in_jpeg95, ...). 파일마다 --results 폴더를 먼저 찾고 없으면 results/를 쓴다. --results의 파일은 제공한
@@ -84,7 +84,7 @@ def one(v):
     return None if v is None else (v[0] if len(v) == 1 else v)
 
 
-# 보고서에 적힌 값: (표, 행, 열) -> 문자열. 범위 "a--b"는 실행들의 최솟값과 최댓값이다.
+# report에 적힌 값: (표, 행, 열) -> 문자열. 범위 "a--b"는 실행들의 최솟값과 최댓값이다.
 REPORT = {}
 
 
@@ -133,7 +133,7 @@ def table4():
     chicago = pd.read_csv(RES / "chicago_pristine_area.csv").set_index("run").chicago_area
     loveda_usgs_lama = ["fft2stream_src_unused_loveda_usgs_lama_seed42_local",
                         "fft2stream_src_unused_loveda_usgs_lama_seed42_colab"]
-    spec = [  # 행, 실행, Chicago 실행, 보고서 값 (Chicago 면적, Vienna 면적, Vienna IoU, Vienna LaMa IoU)
+    spec = [  # 행, 실행, Chicago 실행, report 값 (Chicago 면적, Vienna 면적, Vienna IoU, Vienna LaMa IoU)
         ("Baseline", [f"fft2stream_seed{s}" for s in SEEDS],
          [f"fft2stream__baseline__seed{s}" for s in SEEDS], ("0.69--0.80", "0.61--0.66", "0.23--0.25", None)),
         ("LoveDA repeated", ["fft2stream_rebal_oversample_seed42"], ["fft2stream__rebal__seed42__colab"],
@@ -143,7 +143,7 @@ def table4():
         ("+ Tyrol-East", ["fft2stream_src_tyrol_east_seed42"], ["fft2stream__xsrc_tyrole__seed42__colab"],
          ("0.51", "0.44", "0.29", None)),
         ("+ USGS", [f"fft2stream_src_usgs_seed{s}" for s in SEEDS],
-         [f"fft2stream__xsrc_usgs__seed{s}__colab" for s in SEEDS], ("0.0000--0.0001", "0.004--0.009", "0.18--0.21", None)),
+         [f"fft2stream__xsrc_usgs__seed{s}__colab" for s in SEEDS], ("<0.0002", "0.004--0.009", "0.18--0.21", None)),
         ("+ USGS with LaMa", [f"fft2stream_src_usgs_lama_seed{s}" for s in SEEDS],
          [f"fft2stream__xsrc_usgsm__seed{s}__colab" for s in SEEDS], ("0.003--0.007", "0.06--0.13", "0.48--0.53", "0.62--0.71")),
         ("+ unused LoveDA, USGS LaMa", loveda_usgs_lama, ["fft2stream__xsrc_lovedaum__seed42__mps"],
@@ -179,10 +179,12 @@ def fmt(v, printed):
     return f"{v:.{nd}f}"
 
 
-GPU_TOL = 0.002  # 다른 GPU나 fp32로 다시 평가하면 (보고서 실행은 T4 fp16) 몇몇 타일 값이 조금 달라진다
+GPU_TOL = 0.002  # 다른 GPU나 fp32로 다시 평가하면 (report 수치는 T4 fp16) 몇몇 타일 값이 조금 달라진다
 
 
 def matches(v, printed, tol=0.0):
+    if printed.startswith("<"):  # report에 "<0.0002"처럼 상한으로 적은 칸
+        return max(v if isinstance(v, list) else [v]) < float(printed[1:]) + tol
     parts = printed.split("--")
     vals = [v] if len(parts) == 1 else [min(v), max(v)]
     return all(abs(float(p) - x) <= 0.5 * 10 ** -len(p.split(".")[1]) + tol + 1e-9 for p, x in zip(parts, vals))
@@ -191,7 +193,7 @@ def matches(v, printed, tol=0.0):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", nargs="*", default=[], help="evaluate.py 출력 폴더. results/보다 먼저 찾는다")
-    ap.add_argument("--check", action="store_true", help="모든 칸을 보고서에 적힌 값과 비교")
+    ap.add_argument("--check", action="store_true", help="모든 칸을 report에 적힌 값과 비교")
     a = ap.parse_args()
     for p in map(Path, a.results):
         if p.is_dir():

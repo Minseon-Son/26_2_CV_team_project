@@ -1,10 +1,10 @@
-# 우리 실행의 타일별 결과 (`scripts/make_tables.py` 입력)
+# report 표의 타일별 결과 (`scripts/make_tables.py` 입력)
 
 `per_image/<run>/<split>.csv`
 
-- 시험 타일당 한 행
+- 테스트 타일당 한 행
 - 열: sample_id, split, method, label, domain, score, iou, pred_area
-- 기준: 각 실행이 val에서 고른 임계값
+- 기준: 모델마다 val에서 고른 임계값
 - 원본 타일의 `iou`: 빈 칸
 - `pred_area`: 타일에서 조작으로 예측한 면적 비율
 
@@ -30,9 +30,9 @@
 - seed 42 기본 모델: 원래 노트북으로 Colab T4에서 학습
 - seed 43·44: Colab T4 (SegFormer seed 43만 Apple M1 Pro)
 
-원래 폴더의 실행 이름 → 여기 이름
+원래 폴더의 실행 이름 -> 여기 이름
 
-- `unet__seed43__colab` → `unet_seed43`
-- `fft2stream__xsrc_usgs__seed42__colab` → `fft2stream_src_usgs_seed42`
-- `fft2stream__xsrc_usgsm__*` → `fft2stream_src_usgs_lama_*`
-- `fft2stream__xsrc_lovedaum__*` → `fft2stream_src_unused_loveda_usgs_lama_*`
+- `unet__seed43__colab` -> `unet_seed43`
+- `fft2stream__xsrc_usgs__seed42__colab` -> `fft2stream_src_usgs_seed42`
+- `fft2stream__xsrc_usgsm__*` -> `fft2stream_src_usgs_lama_*`
+- `fft2stream__xsrc_lovedaum__*` -> `fft2stream_src_unused_loveda_usgs_lama_*`

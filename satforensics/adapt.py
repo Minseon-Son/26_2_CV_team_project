@@ -1,7 +1,7 @@
 """BatchNorm 모델의 비지도 시험 시점 적응 (7.3절). 두 방법 모두 transductive 설정으로, 라벨 없이
 평가할 타일 자체에 적응한 뒤 같은 타일을 평가한다. SegFormer는 LayerNorm을 쓰므로 적용하지 않는다.
 
-보고서 설정: 대상 타일을 고정된 무작위 순서(seed 0)로 한 번 통과. AdaBN 배치 16, TENT는 Adam lr 1e-4, 배치 8.
+report 설정: 대상 타일을 고정된 무작위 순서(seed 0)로 한 번 통과. AdaBN 배치 16, TENT는 Adam lr 1e-4, 배치 8.
 """
 import numpy as np
 import torch

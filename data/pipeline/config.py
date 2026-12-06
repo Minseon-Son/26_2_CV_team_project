@@ -85,7 +85,7 @@ SD_NEGATIVE = ("building, house, architecture, tower, wall, windows, roof, struc
 SD_PROMPTS = {k: [SD_P1, SD_P2] for k in ["building", "road", "water", "random"]}
 
 # v2 (재생성): v1은 지상 시점 문구(clear sky, landscape)라 위성 사진에서 건물을 지우지 않고 다시 그린 경우가 많았음
-# → 위성 수직 시점 문구 + 마스크 종류별로 채울 내용 지정 + 음성 프롬프트에 지붕·차량·지상 시점 추가
+# -> 위성 수직 시점 문구 + 마스크 종류별로 채울 내용 지정 + 음성 프롬프트에 지붕·차량·지상 시점 추가
 _AER = "aerial satellite image, top-down nadir view, "
 _SEAM = ", same lighting and colors as the surrounding area, seamless, high resolution"
 SD_PROMPTS_V2 = {

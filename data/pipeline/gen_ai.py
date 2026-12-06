@@ -2,7 +2,7 @@
   python -m pipeline.gen_ai lama --root WORK --lama-model big-lama.pt [--shard 0/1]
   python -m pipeline.gen_ai sd15 --root WORK [--shard 0/1]
 
-lama : big-lama TorchScript, fp32 (fp16은 결과에 NaN이 나와 사용 불가 — T4에서 확인)
+lama : big-lama TorchScript, fp32 (fp16은 결과에 NaN이 나와 사용 불가, T4에서 확인)
 sd15 : Stable Diffusion 1.5 inpainting (diffusers, fp16). SD 2는 팀 결정으로 제외
        마스크 종류별 프롬프트 2개를 샘플마다 번갈아 사용. 시드는 샘플 ID로 고정.
 마스크 밖 원본 복원은 common.run_method가 모든 방법에 공통으로 적용.
