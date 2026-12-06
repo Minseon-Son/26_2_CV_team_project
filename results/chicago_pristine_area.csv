@@ -1,0 +1,17 @@
+run,seed,chicago_area
+fft2stream__baseline__seed42,42,0.6925244750976562
+fft2stream__baseline__seed43,43,0.8047775115966797
+fft2stream__baseline__seed44,44,0.7702680511474609
+fft2stream__rebal__seed42__colab,42,0.8814968414306641
+fft2stream__xsrc_usgs__seed42__colab,42,0.0001366424560546
+fft2stream__xsrc_tyrole__seed42__colab,42,0.5065837097167969
+fft2stream__xsrc_lovedau__seed42__colab,42,0.8335830841064453
+fft2stream__seed42,42,0.6925244293212891
+fft2stream__seed43__colab,43,0.8047775573730469
+fft2stream__seed44__colab,44,0.7702680511474609
+fft2stream__xsrc_usgs__seed43__colab,43,4.814147949218619e-05
+fft2stream__xsrc_usgs__seed44__colab,44,1.4495849609373e-06
+fft2stream__xsrc_usgsm__seed42__colab,42,0.0050052032470702
+fft2stream__xsrc_usgsm__seed43__colab,43,0.0068740234374999
+fft2stream__xsrc_usgsm__seed44__colab,44,0.0034711456298827
+fft2stream__xsrc_lovedaum__seed42__mps,42,0.0184031372070312
