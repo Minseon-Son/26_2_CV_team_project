@@ -1,0 +1,11 @@
+# 보고서 실행에 쓴 버전 (Python 3.12). Colab에서는 이 파일을 설치하지 않는다: 기본 설치된 패키지로 돌아가고,
+# 다시 설치하면 Colab의 CUDA용 torch가 바뀐다.
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.24.1
+opencv-python-headless==5.1.0.95
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+matplotlib==3.11.2   # scripts/make_demo_figure.py에서만 사용
+# data/pipeline (데이터셋 생성)에서만: scipy, Pillow, diffusers, accelerate

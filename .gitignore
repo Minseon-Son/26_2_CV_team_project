@@ -1,0 +1,10 @@
+# 체크포인트와 데이터는 Google Drive에서 받는다 (README 2절)
+checkpoints/
+data/test_in_data/
+data/dataset/
+outputs/
+quickstart/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
