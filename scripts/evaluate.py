@@ -5,7 +5,7 @@
     python scripts/evaluate.py --data data/dataset --ckpt <best.pt> --splits test_inria --domain vienna --adapt tent   # 7.3절
 
 <out>/per_image/<run>/<set>.csv (타일당 한 행: score, iou, pred_area. results/와 형식이 같아 scripts/make_tables.py가
-읽을 수 있음)를 쓰고, 평가한 묶음마다 요약 한 행을 <out>/summary.csv에 덧붙인다. --splits가 없으면 데이터셋
+읽을 수 있음)를 쓰고, 평가한 묶음마다 요약 한 행을 <out>/summary.csv에 쓴다 (같은 묶음을 다시 돌리면 그 행을 교체). --splits가 없으면 데이터셋
 meta.csv에 있는 시험 분할을 모두 평가한다. 지표는 5절과 같다: val에서 고른 임계값에서 조작 타일의 IoU,
 이미지·픽셀 AUC, 원본 오탐률 (면적의 1% 이상을 조작으로 칠한 원본 타일의 비율).
 """
@@ -69,7 +69,12 @@ def main():
               f"pristine FA {row['pristine_fa']:.3f}, pristine area {row['pristine_area']:.3f}")
 
     summary = Path(a.out) / "summary.csv"
-    pd.DataFrame(rows).to_csv(summary, mode="a", header=not summary.exists(), index=False)
+    new = pd.DataFrame(rows)
+    if summary.exists():  # 같은 실행·묶음을 다시 돌리면 이전 행을 지우고 새 행으로 교체
+        old = pd.read_csv(summary)
+        old = old[~old.set_index(["run", "set"]).index.isin(new.set_index(["run", "set"]).index)]
+        new = pd.concat([old, new], ignore_index=True)
+    new.to_csv(summary, index=False)
 
 
 if __name__ == "__main__":
